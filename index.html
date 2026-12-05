@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Утепление фасадов и промышленный альпинизм — Ярославская область</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #111111;
+      --black-soft: #1e1e1e;
+      --graphite: #2c2f33;
+      --bg: #f4f4f2;
+      --white: #ffffff;
+      --ink: #121212;
+      --muted: #595d62;
+      --line: #e2e2df;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-square {
+      width: 10px;
+      height: 10px;
+      background: var(--black);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--black);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--white);
+      background: var(--black);
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .phone-link:hover {
+      background: var(--graphite);
+      transform: translateY(-1px);
+    }
+
+    /* Чистое HTML-меню без JS через checkbox */
+    .menu-checkbox {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--black);
+      user-select: none;
+    }
+
+    .drawer {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 12px 24px 20px;
+    }
+
+    .menu-checkbox:checked ~ .drawer {
+      display: flex;
+    }
+
+    .drawer a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--bg);
+    }
+
+    .drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* ================= HERO + РАБОЧАЯ CSS АНИМАЦИЯ ================= */
+    .hero {
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    @keyframes heroBgZoom {
+      0% {
+        transform: scale(1.08);
+      }
+      100% {
+        transform: scale(1.01);
+      }
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: -4px;
+      background: url('hero.jpg') right center / cover no-repeat;
+      filter: grayscale(18%) contrast(1.06) brightness(0.82);
+      animation: heroBgZoom 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(10, 10, 10, 0.90) 0%,
+        rgba(14, 14, 14, 0.68) 46%,
+        rgba(14, 14, 14, 0.22) 78%,
+        rgba(14, 14, 14, 0.12) 100%
+      );
+    }
+
+    .hero .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .hero-text {
+      max-width: 780px;
+      color: var(--white);
+    }
+
+    /* 100% работающая анимация появления при загрузке страницы */
+    @keyframes textRevealUp {
+      0% {
+        opacity: 0;
+        transform: translateY(38px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes lineExpand {
+      0% {
+        transform: scaleX(0);
+        opacity: 0;
+      }
+      100% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    .anim-step-1 {
+      opacity: 0;
+      animation: textRevealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    .anim-line {
+      width: 64px;
+      height: 3px;
+      background: var(--white);
+      margin-bottom: 22px;
+      transform-origin: left center;
+      opacity: 0;
+      animation: lineExpand 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+    }
+
+    .anim-step-2 {
+      opacity: 0;
+      animation: textRevealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    }
+
+    .anim-step-3 {
+      opacity: 0;
+      animation: textRevealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards;
+    }
+
+    .anim-step-4 {
+      opacity: 0;
+      animation: textRevealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.88s forwards;
+    }
+
+    .hero-location {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.2vw, 58px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 28px;
+      border-radius: 6px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-white:hover {
+      background: #e9e9e7;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 15px 26px;
+      border-radius: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= АНИМАЦИЯ ПРИ ПРОКРУТКЕ (CSS SCROLL-DRIVEN + FALLBACK) ================= */
+    @supports (animation-timeline: view()) {
+      @keyframes scrollFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .scroll-anim {
+        animation: scrollFadeUp linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 26%;
+      }
+    }
+
+    /* ================= SECTIONS ================= */
+    .block {
+      padding: 80px 0;
+    }
+
+    .block-alt {
+      background: var(--bg);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .block-head {
+      margin-bottom: 40px;
+    }
+
+    .block-head h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .block-head p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 580px;
+      margin-top: 10px;
+    }
+
+    /* ================= CONTRAST SPLIT: ПРОБЛЕМЫ И РЕШЕНИЕ ================= */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel-light {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 36px 34px;
+    }
+
+    .panel-dark {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 36px 34px;
+    }
+
+    .panel-light h2,
+    .panel-dark h2 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .panel-light h2 {
+      color: var(--black);
+    }
+
+    .panel-dark h2 {
+      color: var(--white);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .clean-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 16.5px;
+      font-weight: 600;
+    }
+
+    .mark-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mark-box--light {
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--black);
+    }
+
+    .mark-box--dark {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    /* ================= УСЛУГИ ================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .service-card {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      max-width: 24ch;
+    }
+
+    .service-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 36ch;
+    }
+
+    /* ================= ДЛЯ КОГО + КОНСУЛЬТАЦИЯ ================= */
+    .bottom-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .audience-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .audience-box small {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .audience-box strong {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.35;
+    }
+
+    .cta-box {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .cta-box h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      letter-spacing: -0.015em;
+    }
+
+    .cta-box p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .cta-phone {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15.5px;
+      padding: 14px 24px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .cta-phone:hover {
+      background: #e6e6e4;
+      transform: translateY(-1px);
+    }
+
+    /* ================= НАШИ РАБОТЫ (БЕЗ JS: CSS :target ЛАЙТБОКС + РАСКРЫТИЕ ФОТО) ================= */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .work-card {
+      display: block;
+      text-decoration: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #e5e5e3;
+      position: relative;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.03);
+    }
+
+    .work-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(17, 17, 17, 0.82);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .work-card:hover .work-badge {
+      opacity: 1;
+    }
+
+    /* Раскрытие всех 10 фото на чистом HTML/CSS через checkbox */
+    .more-photos-toggle {
+      display: none;
+    }
+
+    .extra-works {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .more-photos-toggle:checked ~ .extra-works {
+      display: grid;
+    }
+
+    .more-wrap {
+      margin-top: 30px;
+    }
+
+    .btn-black-label {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 6px;
+      padding: 15px 30px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-black-label:hover {
+      background: var(--graphite);
+    }
+
+    .btn-black-label .label-less {
+      display: none;
+    }
+
+    .more-photos-toggle:checked ~ .more-wrap .label-more {
+      display: none;
+    }
+
+    .more-photos-toggle:checked ~ .more-wrap .label-less {
+      display: inline;
+    }
+
+    /* Чистый CSS Lightbox через :target (работает без единой строчки JS!) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox:target {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      cursor: default;
+    }
+
+    .lightbox-card {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #111111;
+      display: block;
+    }
+
+    .lightbox-bar {
+      padding: 16px 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 16px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* ================= КОНТАКТЫ ================= */
+    .contacts-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .contact-tile {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 4px 0;
+      color: #000000;
+    }
+
+    .contact-tile small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .contact-tile a,
+    .contact-tile span {
+      font-size: 19px;
+      font-weight: 800;
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .contact-tile a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 32px 0;
+      font-size: 13.5px;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ================= АДАПТИВНОСТЬ ================= */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      .split-grid,
+      .services-grid,
+      .bottom-strip,
+      .works-grid,
+      .extra-works,
+      .contacts-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-shade {
+        background: linear-gradient(
+          180deg,
+          rgba(10, 10, 10, 0.88) 0%,
+          rgba(14, 14, 14, 0.72) 60%,
+          rgba(14, 14, 14, 0.52) 100%
+        );
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 18px;
+      }
+      .header-bar {
+        height: 62px;
+      }
+      .phone-link {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .hero {
+        min-height: 460px;
+      }
+      .hero .wrap {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+      .block {
+        padding: 52px 0;
+      }
+      .services-grid {
+        gap: 18px;
+      }
+      .panel-light,
+      .panel-dark,
+      .audience-box,
+      .cta-box {
+        padding: 24px 20px;
+      }
+      .service-card {
+        padding: 2px 0;
+        gap: 6px;
+      }
+      .btn-white,
+      .btn-outline-light,
+      .cta-phone,
+      .btn-black-label {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- HEADER (БЕЗ JS) -->
+  <header>
+    <input type="checkbox" id="menu-toggle" class="menu-checkbox" />
+    <div class="wrap header-bar">
+
+
+      <nav class="nav-links">
+        <a href="#top">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#works">Наши работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="tel:+79806626511" class="phone-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>8-980-662-65-11</span>
+      </a>
+
+      <label for="menu-toggle" class="menu-toggle" aria-label="Меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </label>
+    </div>
+
+    <div class="drawer">
+      <a href="#top">Главная</a>
+      <a href="#services">Услуги</a>
+      <a href="#works">Наши работы</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-shade"></div>
+
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="hero-location anim-step-1">Ярославская область</span>
+        <div class="anim-line"></div>
+        <h1 class="anim-step-2">Утепление фасадов</h1>
+        <p class="hero-desc anim-step-3">Зимой — тепло, летом — прохладно.</p>
+        <div class="hero-actions anim-step-4">
+          <a href="tel:+79806626511" class="btn-white">Позвонить: 8-980-662-65-11</a>
+          <a href="#works" class="btn-outline-light">Смотреть работы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОБЛЕМЫ И РЕШЕНИЕ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="split-grid scroll-anim">
+        <div class="panel-light">
+          <h2>Знакомые проблемы?</h2>
+          <ul class="clean-list">
+            <li>
+              <span class="mark-box mark-box--light">!</span>
+              <span>Холодные стены?</span>
+            </li>
+            <li>
+              <span class="mark-box mark-box--light">!</span>
+              <span>Сырость и плесень в углах?</span>
+            </li>
+            <li>
+              <span class="mark-box mark-box--light">!</span>
+              <span>Дует из швов?</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel-dark">
+          <h2>Что даёт работа</h2>
+          <ul class="clean-list">
+            <li>
+              <span class="mark-box mark-box--dark">✓</span>
+              <span>Тепло и сухо дома</span>
+            </li>
+            <li>
+              <span class="mark-box mark-box--dark">✓</span>
+              <span>Меньше трат на обогреватели</span>
+            </li>
+            <li>
+              <span class="mark-box mark-box--dark">✓</span>
+              <span>Договор. Гарантия.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section id="services" class="block block-alt">
+    <div class="wrap">
+      <div class="block-head scroll-anim">
+        <span class="section-label">Направления</span>
+        <h2>Услуги</h2>
+      </div>
+
+      <div class="services-grid scroll-anim">
+        <article class="service-card">
+          <h3>Утепление фасадов</h3>
+          <p>Утепляем наружные стены квартир и домов методом промальпа. Работаем с частными лицами, ТСЖ, УК и организациями.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Герметизация швов</h3>
+          <p>Устраняем продувание, промерзание и протечки межпанельных швов снаружи здания с применением альпинистского снаряжения.</p>
+        </article>
+      </div>
+
+      <div class="bottom-strip scroll-anim">
+        <div class="audience-box">
+          <small>Для кого</small>
+          <strong>Частным лицам, ТСЖ, УК и организациям.</strong>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h3>Позвоните — проконсультируем бесплатно</h3>
+            <p>Ответим на вопросы и подскажем решение по вашему фасаду</p>
+          </div>
+          <a href="tel:+79806626511" class="cta-phone">Тел.: 8-980-662-65-11</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАШИ РАБОТЫ (НА ЧИСТОМ HTML/CSS) -->
+  <section id="works" class="block">
+    <div class="wrap">
+      <div class="block-head scroll-anim">
+        <span class="section-label">Портфолио</span>
+        <h2>Наши работы</h2>
+        <p>Примеры выполненных объектов в Ярославской области.</p>
+      </div>
+
+      <input type="checkbox" id="more-photos" class="more-photos-toggle" />
+
+      <div class="works-grid scroll-anim">
+        <a href="#img-1" class="work-card">
+          <div class="work-thumb">
+            <img src="photo1.jpg" alt="Объект 1">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-2" class="work-card">
+          <div class="work-thumb">
+            <img src="photo2.jpg" alt="Объект 2">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-3" class="work-card">
+          <div class="work-thumb">
+            <img src="photo3.jpg" alt="Объект 3">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-4" class="work-card">
+          <div class="work-thumb">
+            <img src="photo4.jpg" alt="Объект 4">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="extra-works">
+        <a href="#img-5" class="work-card">
+          <div class="work-thumb">
+            <img src="photo5.jpg" alt="Объект 5">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-6" class="work-card">
+          <div class="work-thumb">
+            <img src="photo6.jpg" alt="Объект 6">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-7" class="work-card">
+          <div class="work-thumb">
+            <img src="photo7.jpg" alt="Объект 7">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-8" class="work-card">
+          <div class="work-thumb">
+            <img src="photo8.jpg" alt="Объект 8">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-9" class="work-card">
+          <div class="work-thumb">
+            <img src="photo9.jpg" alt="Объект 9">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+
+        <a href="#img-10" class="work-card">
+          <div class="work-thumb">
+            <img src="photo10.jpg" alt="Объект 10">
+            <span class="work-badge">Открыть фото</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="more-wrap">
+        <label for="more-photos" class="btn-black-label">
+          <span class="label-more">Больше фото (ещё 6)</span>
+          <span class="label-less">Свернуть фото</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts" class="block block-alt" style="color: #000000;">
+    <div class="wrap">
+      <div class="block-head" style="color: #000000;">
+        <span class="section-label" style="color: #000000;">Связь</span>
+        <h2 style="color: #000000;">Контакты</h2>
+        <p style="color: #000000;">Позвоните, чтобы обсудить работу и договориться об осмотре.</p>
+      </div>
+
+      <div class="contacts-row">
+        <div class="contact-tile">
+          <small>Телефон</small>
+          <a href="tel:+79806626511">8-980-662-65-11</a>
+        </div>
+
+        <div class="contact-tile">
+          <small>Регион работы</small>
+          <span>Ярославская область</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX МОДАЛКИ НА ЧИСТОМ HTML/CSS -->
+  <div id="img-1" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo1.jpg" alt="Объект 1">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-2" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo2.jpg" alt="Объект 2">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-3" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo3.jpg" alt="Объект 3">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-4" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo4.jpg" alt="Объект 4">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-5" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo5.jpg" alt="Объект 5">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-6" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo6.jpg" alt="Объект 6">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-7" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo7.jpg" alt="Объект 7">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-8" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo8.jpg" alt="Объект 8">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-9" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo9.jpg" alt="Объект 9">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="img-10" class="lightbox">
+    <a href="#works" class="lightbox-backdrop" aria-label="Закрыть"></a>
+    <div class="lightbox-card">
+      <a href="#works" class="lightbox-close">×</a>
+      <img src="photo10.jpg" alt="Объект 10">
+      <div class="lightbox-bar">
+        <a href="tel:+79806626511" style="color: var(--black); font-weight: 800; text-decoration: none;">8-980-662-65-11</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-bar">
+      <div>Промышленный альпинизм и утепление фасадов • Тутаев • 8-980-662-65-11</div>
+      <div class="footer-links">
+        <a href="#top">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#works">Наши работы</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
